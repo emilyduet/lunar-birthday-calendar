@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  農曆生日換算
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/lunar-birthday-calendar/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/lunar-birthday-calendar/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "農曆生日換算", "url": "https://emilyduet.github.io/lunar-birthday-calendar/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>農曆生日換算｜農曆轉國曆，全家生日放進手機行事曆</title>
+<meta name="description" content="媽媽的農曆生日，今年是國曆幾號？全家一次算好，放進手機行事曆，還能印一張貼冰箱。1901 到 2050 年，免費、不用註冊，資料不會傳出去。">
+<meta property="og:type" content="website"><meta property="og:title" content="農曆生日換算"><meta property="og:description" content="媽媽的農曆生日，今年是國曆幾號？全家一次算好，放進手機行事曆，還能印一張貼冰箱。1901 到 2050 年，免費、不用註冊，資料不會傳出去。"><meta property="og:image" content="https://emilyduet.github.io/lunar-birthday-calendar/media/og.jpg"><meta property="og:url" content="https://emilyduet.github.io/lunar-birthday-calendar/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='10' width='72' height='82' rx='8' fill='%23fffdf6' stroke='%23c4261d' stroke-width='5'/%3E%3Crect x='14' y='10' width='72' height='22' rx='6' fill='%23c4261d'/%3E%3Ccircle cx='50' cy='62' r='18' fill='%23c4261d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>農曆生日換算</h1>
+<p>查國曆日期，把全家生日放進行事曆。</p>
+<p id="storage" role="status"></p>
+</header>
+<main>
+<section class="stage" aria-label="日曆">
+<div class="wall">
+<button class="turn" id="prev" aria-label="前一天">‹</button>
+<div class="pad"><div class="under"></div><div class="under two"></div><div id="page" class="page"></div></div>
+<button class="turn" id="next" aria-label="後一天">›</button>
+</div>
+<div class="card month">
+<div class="mh"><button id="mPrev" aria-label="前一個月">‹</button><h2 id="mTitle"></h2><button id="mNext" aria-label="後一個月">›</button></div>
+<div id="grid" class="grid"></div>
+</div>
+<div class="card dev">
+<h2>你的手機算對了嗎？</h2>
+<p class="note">我們電腦上的 Chrome 158 和 Edge 159，都把 2027 年大年初一算成 2 月 7 日。點一下，看你這台怎麼說。</p>
+<button id="chk">檢查這台</button>
+<div id="chkOut" role="status"></div>
+</div>
+</section>
+<section class="panel">
+<article class="card ready">
+<h2>全家生日表 <span id="badge"></span></h2>
+<div id="preview"></div>
+<button id="quick" class="big"></button>
+<div class="pair"><button id="own">填自己的生日</button><button id="picture">分享生日圖</button></div>
+<p id="feedback" role="status"></p>
+<div class="links"><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div>
+<button id="settings">調整年數、提醒或列印 ↓</button>
+</article>
+<div class="card">
+<h2>換算一天</h2>
+<div class="seg" role="tablist"><button id="tabL" role="tab">知道農曆</button><button id="tabS" role="tab">知道國曆</button></div>
+<div id="formL" class="row"><select id="ly" aria-label="哪一年"></select><select id="lm" aria-label="農曆月"></select><select id="ld" aria-label="農曆日"></select></div>
+<div id="formS" class="row" hidden><input type="date" id="sd" aria-label="國曆日期" min="1901-02-19" max="2060-12-31"></div>
+<div id="ans" class="ans" role="status"></div>
+</div>
+<div class="card">
+<h2>加入家人</h2>
+<div class="eg"><button id="eg">看六人範例</button><button id="clear" class="line">清空名單</button></div>
+<p id="hint" role="status"></p>
+<div class="row add"><input id="nm" placeholder="稱呼，例如 媽媽" maxlength="120" autocomplete="off" aria-label="稱呼"><select id="pm" aria-label="農曆月"></select><select id="pd" aria-label="農曆日"></select><button id="addP" class="big">加入</button></div>
+<label class="ck"><input id="bornLeap" type="checkbox">閏月出生</label>
+<label class="ck" id="leapRule" hidden><input id="useLeap" type="checkbox">有同名閏月時，改在閏月過</label>
+<details><summary>只知道國曆出生日期</summary><div class="row"><input type="date" id="birth" aria-label="國曆出生日期" min="1901-02-19" max="2060-12-31"><button id="fill">查農曆，填上去</button></div><p id="fillNote" class="note"></p></details>
+<button id="toDownload">下載或列印 ↓</button><ul id="list"></ul>
+</div>
+<div class="card">
+<h2>放進手機</h2>
+<div class="opt"><label>算幾年<select id="yrs"><option value="1">1 年</option><option value="5">5 年</option><option value="10" selected>10 年</option><option value="20">20 年</option></select></label>
+<label class="ck"><input type="checkbox" id="alarm">生日前 7 天早上 9 點提醒我</label><label class="ck"><input type="checkbox" id="w1">加上初一、十五</label><label class="ck"><input type="checkbox" id="w2">加上初二、十六（做牙）</label></div>
+<div class="outs"><button id="ics" class="big">下載行事曆檔</button><button id="copy">複製文字版</button><button id="print">印一張貼冰箱</button></div>
+<p class="note">同一份檔案只匯入一次。有些行事曆會重複加入。</p>
+<p id="msg" role="status" class="note">下載以後點開檔案，選「加入行事曆」。要幾點提醒，在手機的行事曆裡設定。</p>
+</div>
+<div class="card ai">
+<h2>叫 AI 做農曆網頁，先貼這張表</h2>
+<p class="note">AI 常用瀏覽器內建的農曆，2027 年整個正月會差一天。把 2026 到 2030 年的對照表貼給它，就不用靠它記。</p>
+<button id="tab">複製對照表</button>
+</div>
+</section>
+</main>
+<section id="sheet" aria-hidden="true"></section>
+<script src="lunar.js"></script>
+<script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),e=location.hostname;for(const e of["pointerdown","mousedown","touchstart","click"])t.addEventListener(e,t=>t.stopPropagation());e&&"emilyduet.github.io"!==e&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(e)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/lunar-birthday-calendar/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/lunar-birthday-calendar/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,a=navigator.share;if(a)try{navigator.share=t=>{if(!t||"object"!=typeof t)return a.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return a.call(navigator,e)}}catch{}const n=navigator.clipboard,i=n&&n.writeText;if(i)try{n.writeText=t=>i.call(n,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載行事曆檔可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/lunar-birthday-calendar/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>
